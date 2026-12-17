@@ -1,0 +1,15 @@
+Build a make.fun entry for bounty u-tidy-panda-57-1115-free-solana-e325f39e
+(solana-bars-1h, 72h forward net PnL, deterministic, beat buy-and-hold).
+Spec: $10k capital, 7 symbols FARTCOIN/JITOSOL/POPCAT/RAY/SOL/WETH/WIF,
+max weight 25%, fee 10 + slippage 5 bps, min 8 trades, max drawdown 25%,
+dev window 136 bars, fills at next bar open, flatten at end,
+bars-replay/v1 protocol, buy by notional_quote_units, sell by qty.
+Strategy: wait 12 bars, rebalance every 12 bars ranking 12h returns,
+top-4 with return above +1% at 24.8% of equity each; a small probe only
+when nothing qualifies and the tape is near-flat (median 12h return above
+-1%, leader above +0.5%) at 12% for the top 2; 5% trailing stop from peak
+close with 12-bar cooldown; sells on the rebalance bar, buys the next bar;
+skip adjustments under 2% of equity; max_slippage_bps 300; Python stdlib
+only, deterministic. Grade locally with the kit, revise from the result,
+then add README with make.fun badges, MIT LICENSE and commit. No repo
+creation or submission in this step.
